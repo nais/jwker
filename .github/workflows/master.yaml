@@ -3,6 +3,9 @@ on:
   push:
     paths-ignore:
       - "*.md"
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 env:
